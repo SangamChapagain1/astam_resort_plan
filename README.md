@@ -1,6 +1,14 @@
 # Astam Resort · Interactive 3D Walkthrough
 
-Interactive WebGL 2 site study and first-person walkthrough for the Astam Resort property in Thulikuwa, Pokhara (Machhapuchhre Ward 6, Gandaki, Nepal).
+Explore Astam Resort in Thulikuwa, Pokhara, Nepal, from the pool terrace to the hillside villas.
+
+**[Open the interactive walkthrough](https://astamresortplan.vercel.app/)** · [Site plan](https://astamresortplan.vercel.app/#site) · [Round Block lobby](https://astamresortplan.vercel.app/#lobby) · [Villa interior](https://astamresortplan.vercel.app/#suite)
+
+![Pool terrace overlooking the Round Block and the Himalayas in walk mode](astam-3d/previews/Astam_3.png)
+
+| Resort layout | Hillside terraces |
+| :---: | :---: |
+| ![Aerial view of the property boundary, buildings, pool and paths](astam-3d/previews/Astam_1.png) | ![Hillside view of the villas, terraced fields and Himalayan skyline](astam-3d/previews/Astam_2.png) |
 
 The viewer combines surveyed property boundaries, proposed site zones, modeled field terraces, a 1.5 km surrounding neighborhood layer, regional Himalayan terrain, and 16 enterable buildings with precomputed lighting.
 
