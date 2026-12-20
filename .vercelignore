@@ -1,0 +1,19 @@
+**/.DS_Store
+**/node_modules
+**/.env*
+**/dist
+dist [0-9]*
+**/.astam-build-*
+**/__pycache__
+**/*.zip
+**/*.shp
+**/*.shx
+**/*.dbf
+**/*.prj
+**/*.cpg
+Resort_Complete
+resort-proposed-areas
+outputs
+astam-3d/Astam Resort 3D.html
+astam-3d/previews
+astam-3d/tools/fieldwork

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142122">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Astam Resort · Pokhara, Nepal</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="walk-icon" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 14 1-4 5-3 2 5 4 2m-7-6-1 7 5 3 1 4M10 15l-4 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2.5 8 9.5-5 9.5 5-9.5 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="M1.5 19 8 7l3 5 4.5-9 7 16zM13 8l2.4 1.7L18 8M6 11l2 1 1.4-2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="sunset" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 14.5a6 6 0 0 1 12 0M12 2v3M4 7l2.3 2.3M20 7l-2.3 2.3"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3.25"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3.5 6.5h4l2-3h5l2 3h4a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.4v.2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="tour-icon" viewBox="0 0 24 24"><path d="M7 20V4l13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9M15 3.5h5.5V9m0 6v5.5H15M9 20.5H3.5V15"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  </svg>
+  <main id="app" data-mode="walk">
+    <canvas id="scene" aria-label="Interactive 3D model of Astam Resort"></canvas>
+    <header class="top">
+      <div class="identity">
+        <svg viewBox="0 0 64 42" class="crest" aria-hidden="true">
+          <circle cx="43" cy="10" r="6" stroke="none" fill="#f4cb8f"/>
+          <path d="M2 34 15 18l6 6L32 7l21 27m-40 0L32 7l-2 15 6-4M37 34l10-14 15 14M9 39h46"/>
+        </svg>
+        <div><h1>Astam</h1><p>POKHARA, NEPAL</p></div>
+      </div>
+      <nav class="views" aria-label="Camera view">
+        <button data-mode="walk" aria-pressed="true"><svg><use href="#walk-icon"/></svg>Walk</button>
+        <button data-mode="site" aria-pressed="false"><svg><use href="#layers"/></svg>Site</button>
+        <button data-mode="region" aria-pressed="false"><svg><use href="#mountain"/></svg>Region</button>
+      </nav>
+      <div class="tools">
+        <button id="light" aria-label="Golden hour" title="Golden hour" aria-pressed="false"><svg><use href="#sun"/></svg></button>
+        <button id="audio" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+        <button id="photo" aria-label="Save photo" title="Save photo (P)"><svg><use href="#camera"/></svg></button>
+        <button id="cinema" aria-label="Hide controls" title="Hide controls (H)"><svg><use href="#expand"/></svg></button>
+        <button id="help" aria-label="Controls and sources" title="Controls and sources" aria-expanded="false"><svg><use href="#info"/></svg></button>
+      </div>
+    </header>
+    <aside class="source panel" id="info-panel" hidden>
+      <button class="clear" id="close-info" aria-label="Close information"><svg><use href="#close"/></svg></button>
+      <h2>Explore Astam</h2>
+      <p>Walk with W and S. Turn with A and D. Hold Shift to jog, drag to look around and scroll to change camera distance. Press V for first person, H to hide the controls or P to save a photo.</p>
+      <p>In Site and Region, drag to orbit and scroll to zoom. Select a building or choose a destination in Places.</p>
+      <p>Choose a building in Places, then walk straight ahead or press E to enter. The camera switches to eye level indoors. Walk up the stairs or use R to change floors. E takes you outside.</p>
+      <h3>Terrain &amp; assumptions</h3>
+      <div id="source-text"></div>
+    </aside>
+    <aside class="sheet panel" id="site-panel" hidden>
+      <button class="clear" id="close-sheet" aria-label="Close places"><svg><use href="#close"/></svg></button>
+      <h2>Places</h2>
+      <div class="sections" aria-label="Choose destinations">
+        <button id="buildings-tab" aria-pressed="true">Buildings</button>
+        <button id="proposals-tab" aria-pressed="false">Proposals</button>
+      </div>
+      <div class="study-links"><button data-study="fields">Field terraces ↗</button><button data-study="road">Road &amp; parking ↗</button></div>
+      <button id="village-view"><svg><use href="#layers"/></svg>View neighborhood <span>↗</span></button>
+      <div id="buildings-list" class="stops" aria-label="Walkable buildings"></div>
+      <div hidden id="stops" class="stops" aria-label="Proposed areas"></div>
+      <div class="layers">
+        <label><input id="existing" type="checkbox" checked> Mapped structures</label>
+        <label><input id="concept" type="checkbox" checked> Proposed areas</label>
+        <label><input id="neighborhood" type="checkbox" checked> Neighborhood</label>
+        <label class="estimates"><input id="satellite" type="checkbox" checked> Satellite-only estimates</label>
+        <label><input id="trail" type="checkbox" checked> Concept path</label>
+      </div>
+    </aside>
+    <dialog id="plan-view" aria-label="Parcel plan">
+      <div class="plan-tools">
+        <button id="plan-zoom">Zoom in</button>
+        <a id="plan-save" download="Astam parcel and proposals.svg">Save plan</a>
+        <button id="plan-close" aria-label="Close parcel plan"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="plan-scroll"><img id="plan-drawing" alt="North-up plan with the supplied Astam boundary, all eight proposals, terrain contours and road access"></div>
+    </dialog>
+    <nav id="site-links" class="study-links" aria-label="Inspect site" hidden>
+      <button id="plan-open">Parcel plan</button>
+      <button data-study="fields">Field terraces</button><button data-study="road">Road &amp; parking</button>
+    </nav>
+    <section class="panel" id="study" hidden aria-label="Site details">
+      <button class="clear" id="study-close" aria-label="Close site details"><svg><use href="#close"/></svg></button>
+      <p id="study-kind"></p><h2 id="study-title"></h2>
+      <p id="study-copy"></p>
+      <div class="profile-head"><span id="line-name"></span><output id="line-height"></output></div>
+      <canvas id="profile" width="660" height="188" aria-label="Estimated elevation along the highlighted line"></canvas>
+      <div class="profile-key"><span>3D ground</span><span>8 m terrain data</span></div>
+      <div class="study-options">
+        <label><input type="checkbox" id="isolines"> 1 m contours</label>
+        <label><input type="checkbox" id="study-plan" checked> Proposals</label>
+      </div>
+      <button id="study-visit">Walk here</button>
+    </section>
+    <div id="annotations" aria-hidden="true"></div>
+    <div class="scene-label" id="scene-label" hidden></div>
+    <section id="inspect" class="inspect panel" aria-label="Selected feature" hidden>
+      <button id="clear" class="clear" aria-label="Clear selection"><svg><use href="#close"/></svg></button>
+      <p id="feature-kind"></p><h2 id="feature-name"></h2><p id="feature-detail"></p>
+      <div class="visit-options"><button id="visit">Walk here</button><button id="inside" hidden>Go inside</button></div>
+    </section>
+    <div class="location">
+      <button id="map-switch" class="minimap" aria-label="Open site view" title="Open site view">
+        <canvas id="map" width="320" height="320" aria-label="North-up map showing buildings, trails and walker"></canvas>
+        <span>N</span>
+      </button>
+      <div class="where"><span id="altitude"></span><strong id="location-text">Swimming terrace</strong></div>
+    </div>
+    <div id="controls"></div>
+    <div id="room-nav" hidden>
+      <button id="door"><kbd>E</kbd><span></span></button>
+      <button id="floor" hidden><kbd>R</kbd><span></span></button>
+    </div>
+    <div class="actions">
+      <button id="pov" class="small" title="First person (V)" aria-label="First person" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+      <button id="places" aria-label="Places" aria-expanded="false"><svg><use href="#pin"/></svg>Places</button>
+      <button id="tour"><svg><use href="#tour-icon"/></svg><span>Guided walk</span></button>
+    </div>
+    <div id="touch" class="touch" hidden aria-label="Walk controls">
+      <button data-key="a" aria-label="Turn left">‹</button>
+      <button data-key="w" aria-label="Walk forward">↑</button>
+      <button data-key="s" aria-label="Walk backward">↓</button>
+      <button data-key="d" aria-label="Turn right">›</button>
+    </div>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    <button id="restore" aria-label="Show controls" title="Show controls" hidden><svg><use href="#focus"/></svg></button>
+    <div id="loading" class="loading" role="status"><h2>Astam</h2><span></span><p>Preparing the mountains</p></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

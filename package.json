@@ -1,0 +1,17 @@
+{
+  "name": "astam-resort",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node astam-3d/tools/serve.mjs start",
+    "dev": "node astam-3d/tools/serve.mjs dev",
+    "build": "node astam-3d/tools/build.mjs",
+    "preview": "node astam-3d/tools/serve.mjs preview",
+    "test": "node astam-3d/tools/check_site.mjs && node astam-3d/tools/check_web.mjs",
+    "offline": "python3 -B astam-3d/tools/pack_preview.py && python3 -B astam-3d/tools/check_bundle.py"
+  }
+}

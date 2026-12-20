@@ -1,0 +1,23 @@
+# Local, generated and private files
+.DS_Store
+node_modules/
+dist/
+dist [0-9]*/
+.astam-build-*/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
+outputs/
+*.zip
+Astam Resort 3D.html
+/Resort_Complete/
+/resort-proposed-areas/
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg

@@ -1,0 +1,17 @@
+{
+  "name": "astam-terrain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs start",
+    "dev": "node tools/serve.mjs dev",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/serve.mjs preview",
+    "test": "node tools/check_site.mjs && node tools/check_web.mjs",
+    "offline": "python3 -B tools/pack_preview.py && python3 -B tools/check_bundle.py"
+  }
+}
